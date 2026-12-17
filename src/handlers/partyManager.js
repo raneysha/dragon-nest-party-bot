@@ -5,27 +5,9 @@
 
 const parties = new Map();
 
-const ROLE_LABELS = {
-  tank: "🛡️ Paladin",
-  healer: "💉 Healer",
-  swordmaster: "⚔️ Swordmaster",
-  mercenary: "🔨 Mercenary",
-  sorceress: "🔥 Sorceress",
-  acrobat: "🏹 Acrobat",
-  flexible: "🎯 Flexible",
-};
-
-// Used when a server hasn't configured a custom default via
-// /config set-default-party.
-const FACTORY_DEFAULT_ROLE_CAPS = {
-  tank: 1,
-  healer: 1,
-  swordmaster: 1,
-  mercenary: 1,
-  sorceress: 1,
-  acrobat: 1,
-  flexible: 2,
-};
+// Role labels and default slot counts come from src/config/classes.js (the
+// one file to edit); they're re-exported from here so existing imports work.
+const { ROLE_LABELS, FACTORY_DEFAULT_ROLE_CAPS } = require("./roleClasses");
 
 // roleCaps: { tank: 1, healer: 1, ... } — any role with cap 0 is simply
 // omitted from party.roles, so it never shows up as a joinable slot.

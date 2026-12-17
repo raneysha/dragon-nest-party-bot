@@ -1,40 +1,13 @@
 const { EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle } = require("discord.js");
 const { ROLE_LABELS, isFull, getAllMemberIds } = require("./partyManager");
+const { getRoleCode, getRoleEmoji } = require("./roleClasses");
 const { t } = require("../i18n");
-
-const ROLE_BUTTON_CODES = {
-  tank: "Tank",
-  healer: "Healer",
-  swordmaster: "SM",
-  mercenary: "MC",
-  sorceress: "SC",
-  acrobat: "SB",
-  flexible: "FLX",
-};
-
-const ROLE_EMOJIS = {
-  tank: "🛡️",
-  healer: "💉",
-  swordmaster: "⚔️",
-  mercenary: "🔨",
-  sorceress: "🔥",
-  acrobat: "🏹",
-  flexible: "🎯",
-};
-
-function getRoleButtonCode(roleKey) {
-  return ROLE_BUTTON_CODES[roleKey] || roleKey.slice(0, 3).toUpperCase();
-}
-
-function roleEmoji(roleKey) {
-  return ROLE_EMOJIS[roleKey] || "🔹";
-}
 
 // Builds a roster-line code like "PL1", "FLX2" — the short prefix per
 // role, with a number suffix only when that role has more than one slot
 // (a single-slot role like Healer just shows "HL", not "HL1").
 function getSlotCode(roleKey, index, cap) {
-  const prefix = getRoleButtonCode(roleKey);
+  const prefix = getRoleCode(roleKey);
   return cap > 1 ? `${prefix}${index + 1}` : prefix;
 }
 
@@ -97,8 +70,8 @@ function buildPartyButtons(party, guildId) {
     row.addComponents(
       new ButtonBuilder()
         .setCustomId(`party:join:${roleKey}`)
-        .setLabel(getRoleButtonCode(roleKey))
-        .setEmoji(roleEmoji(roleKey))
+        .setLabel(getRoleCode(roleKey))
+        .setEmoji(getRoleEmoji(roleKey))
         .setStyle(full ? ButtonStyle.Secondary : ButtonStyle.Primary)
         .setDisabled(full)
     );

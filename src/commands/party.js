@@ -1,5 +1,7 @@
 const { SlashCommandBuilder, MessageFlags } = require("discord.js");
-const { createParty, getAllParties, rekeyParty, FACTORY_DEFAULT_ROLE_CAPS } = require("../handlers/partyManager");
+const { createParty, getAllParties, rekeyParty } = require("../handlers/partyManager");
+const { ROLES, normalizeRoleCaps } = require("../handlers/roleClasses");
+const { addRoleSlotOptions } = require("../handlers/shared/roleOptions");
 const { buildPartyEmbed, buildPartyButtons } = require("../handlers/uiBuilders");
 const { getDefaultPartyComp } = require("../handlers/guildConfigManager");
 const { t } = require("../i18n");
@@ -9,22 +11,18 @@ module.exports = {
     .setName("party")
     .setDescription("Organize a party/raid")
     .addSubcommand((sub) =>
-      sub
-        .setName("create")
-        .setDescription("Create a new party listing")
-        .addStringOption((opt) => opt.setName("activity").setDescription("What you're running").setRequired(true))
-        .addStringOption((opt) => opt.setName("time").setDescription("When it's happening, e.g. '8 PM server time'"))
-        .addStringOption((opt) => opt.setName("note").setDescription("Any extra info, e.g. min item level"))
-        .addStringOption((opt) =>
-          opt.setName("nest_type").setDescription("Nest type, e.g. 'Elite' or 'Hard Mode'")
-        )
-        .addIntegerOption((opt) => opt.setName("paladins").setDescription("Paladin slots (defaults to server config)").setMinValue(0))
-        .addIntegerOption((opt) => opt.setName("healers").setDescription("Healer slots (defaults to server config)").setMinValue(0))
-        .addIntegerOption((opt) => opt.setName("swordmasters").setDescription("Swordmaster slots (defaults to server config)").setMinValue(0))
-        .addIntegerOption((opt) => opt.setName("mercenaries").setDescription("Mercenary slots (defaults to server config)").setMinValue(0))
-        .addIntegerOption((opt) => opt.setName("sorceresses").setDescription("Sorceress slots (defaults to server config)").setMinValue(0))
-        .addIntegerOption((opt) => opt.setName("acrobats").setDescription("Acrobat slots (defaults to server config)").setMinValue(0))
-        .addIntegerOption((opt) => opt.setName("flexible").setDescription("Flexible slots (defaults to server config)").setMinValue(0))
+      addRoleSlotOptions(
+        sub
+          .setName("create")
+          .setDescription("Create a new party listing")
+          .addStringOption((opt) => opt.setName("activity").setDescription("What you're running").setRequired(true))
+          .addStringOption((opt) => opt.setName("time").setDescription("When it's happening, e.g. '8 PM server time'"))
+          .addStringOption((opt) => opt.setName("note").setDescription("Any extra info, e.g. min item level"))
+          .addStringOption((opt) =>
+            opt.setName("nest_type").setDescription("Nest type, e.g. 'Elite' or 'Hard Mode'")
+          ),
+        (role) => `${role.description} (defaults to server config)`
+      )
     )
     .addSubcommand((sub) => sub.setName("list").setDescription("List active parties in this channel"))
     .addSubcommand((sub) =>
@@ -48,24 +46,18 @@ module.exports = {
       // is treated as 0, not "use the server default." Otherwise (nothing
       // typed at all), fall back to this server's configured default, or
       // the bot's built-in default if the server hasn't set one.
-      const typedRoleCaps = {
-        tank: interaction.options.getInteger("paladins"),
-        healer: interaction.options.getInteger("healers"),
-        swordmaster: interaction.options.getInteger("swordmasters"),
-        mercenary: interaction.options.getInteger("mercenaries"),
-        sorceress: interaction.options.getInteger("sorceresses"),
-        acrobat: interaction.options.getInteger("acrobats"),
-        flexible: interaction.options.getInteger("flexible"),
-      };
+      const typedRoleCaps = Object.fromEntries(
+        ROLES.map((role) => [role.key, interaction.options.getInteger(role.option)])
+      );
       const anyRoleTyped = Object.values(typedRoleCaps).some((v) => v !== null);
 
       const roleCaps = anyRoleTyped
         ? Object.fromEntries(Object.entries(typedRoleCaps).map(([k, v]) => [k, v ?? 0]))
-        : getDefaultPartyComp(interaction.guildId) ?? FACTORY_DEFAULT_ROLE_CAPS;
+        : normalizeRoleCaps(getDefaultPartyComp(interaction.guildId));
 
       if (Object.values(roleCaps).every((c) => c === 0)) {
         return interaction.reply({
-          content: t(interaction.guildId, "party.create.needsRole"),
+          content: t(interaction.guildId, "party.create.needsRole", { roles: ROLES.map((r) => r.option).join(", ") }),
           flags: MessageFlags.Ephemeral,
         });
       }

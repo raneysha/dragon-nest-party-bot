@@ -68,6 +68,37 @@ Inside the loot thread, the recap embed has its own buttons:
   2 Flexible — 8 total)
 - `view` — see the server's current settings
 
+## Editing classes and roles
+
+Everything about classes and party roles lives in **one file:
+`src/config/classes.js`** — the list of classes, and for each party role its
+name, emoji, button code, default slots, slash-command option name, and which
+classes can join it. The file is plain data with comments explaining each
+field; you don't need to touch any other file.
+
+Common edits:
+
+- **Add a class** — add its name to `CLASSES`. It shows up in
+  `/character add` / `/character search` right away, and in any role that uses
+  `subclasses: "all"`. To allow it in a specific role, also add the name to that
+  role's `subclasses` list.
+- **Change which classes a role allows** — edit that role's `subclasses`
+  (`[]` = no class dropdown, `"all"` = every class).
+- **Rename a role / change its emoji, button code or default slots** — edit
+  `label`, `emoji`, `code` or `defaultSlots`. Don't change `key` once servers
+  are using the bot; their saved default party setup refers to it.
+- **Add a role** — copy an existing role block (max 9 roles) and give it a
+  unique `key`, `code` and `option`.
+
+After editing, **restart the bot**. If you added, removed or renamed a role,
+or changed its `option` / `description`, also run **`npm run deploy`** so the
+`/party create` and `/config set-default-party` options update.
+
+If something in the file is invalid (a typo in a class name, a duplicate code,
+too many roles…), the bot refuses to start and prints exactly what to fix.
+Characters people already registered keep their saved class name even if you
+later rename or remove that class.
+
 ## Data persistence
 
 Everything that should survive a bot restart is saved to JSON files in a

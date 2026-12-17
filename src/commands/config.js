@@ -9,18 +9,9 @@ const {
   setLocale,
   getLocale,
 } = require("../handlers/guildConfigManager");
-const { FACTORY_DEFAULT_ROLE_CAPS } = require("../handlers/partyManager");
+const { ROLES, FACTORY_DEFAULT_ROLE_CAPS, normalizeRoleCaps } = require("../handlers/roleClasses");
+const { addRoleSlotOptions } = require("../handlers/shared/roleOptions");
 const { t } = require("../i18n");
-
-const OPTION_TO_ROLE_KEY = {
-  paladins: "tank",
-  healers: "healer",
-  swordmasters: "swordmaster",
-  mercenaries: "mercenary",
-  sorceresses: "sorceress",
-  acrobats: "acrobat",
-  flexible: "flexible",
-};
 
 function formatComp(roleCaps) {
   return Object.entries(roleCaps)
@@ -46,16 +37,11 @@ module.exports = {
       sub.setName("clear-loot-channel").setDescription("Reset loot threads to use the party's own channel")
     )
     .addSubcommand((sub) =>
-      sub
-        .setName("set-default-party")
-        .setDescription("Set this server's default party role composition")
-        .addIntegerOption((opt) => opt.setName("paladins").setDescription("Paladin slots").setMinValue(0))
-        .addIntegerOption((opt) => opt.setName("healers").setDescription("Healer slots").setMinValue(0))
-        .addIntegerOption((opt) => opt.setName("swordmasters").setDescription("Swordmaster slots").setMinValue(0))
-        .addIntegerOption((opt) => opt.setName("mercenaries").setDescription("Mercenary slots").setMinValue(0))
-        .addIntegerOption((opt) => opt.setName("sorceresses").setDescription("Sorceress slots").setMinValue(0))
-        .addIntegerOption((opt) => opt.setName("acrobats").setDescription("Acrobat slots").setMinValue(0))
-        .addIntegerOption((opt) => opt.setName("flexible").setDescription("Flexible slots").setMinValue(0))
+      addRoleSlotOptions(
+        sub
+          .setName("set-default-party")
+          .setDescription("Set this server's default party role composition")
+      )
     )
     .addSubcommand((sub) =>
       sub.setName("clear-default-party").setDescription("Reset to the bot's built-in default composition")
@@ -114,9 +100,9 @@ module.exports = {
       // that specific role — so admins only need to specify what they
       // want to change, not the whole composition every time.
       const roleCaps = {};
-      for (const [optionName, roleKey] of Object.entries(OPTION_TO_ROLE_KEY)) {
-        const value = interaction.options.getInteger(optionName);
-        roleCaps[roleKey] = value ?? FACTORY_DEFAULT_ROLE_CAPS[roleKey];
+      for (const role of ROLES) {
+        const value = interaction.options.getInteger(role.option);
+        roleCaps[role.key] = value ?? role.defaultSlots;
       }
 
       if (Object.values(roleCaps).every((c) => c === 0)) {
@@ -151,7 +137,7 @@ module.exports = {
 
       const customComp = getDefaultPartyComp(interaction.guildId);
       const compText = customComp
-        ? t(interaction.guildId, "config.view.compCustom", { comp: formatComp(customComp) })
+        ? t(interaction.guildId, "config.view.compCustom", { comp: formatComp(normalizeRoleCaps(customComp)) })
         : t(interaction.guildId, "config.view.compBuiltIn", { comp: formatComp(FACTORY_DEFAULT_ROLE_CAPS) });
 
       const locale = getLocale(interaction.guildId);

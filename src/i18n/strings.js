@@ -42,7 +42,7 @@ const en = {
   "character.remove.confirm": "🗑️ Removed **{ign}**.",
 
   // ---- /party create ----
-  "party.create.needsRole": "You need at least one open role slot (paladins, healers, swordmasters, mercenaries, sorceresses, acrobats, or flexible) to create a party.",
+  "party.create.needsRole": "You need at least one open role slot ({roles}) to create a party.",
   "party.create.creating": "Creating party...",
   // ---- /party list ----
   "party.list.empty": "No active parties in this channel right now. Start one with `/party create`.",
@@ -257,7 +257,7 @@ const id = {
   "character.remove.confirm": "🗑️ Dihapus **{ign}**.",
 
   // ---- /party create ----
-  "party.create.needsRole": "Kamu butuh minimal satu role terbuka (paladin, healer, swordmaster, mercenary, sorceress, acrobat, atau flexible) untuk membuat party.",
+  "party.create.needsRole": "Kamu butuh minimal satu role terbuka ({roles}) untuk membuat party.",
   "party.create.creating": "Membuat party...",
   // ---- /party list ----
   "party.list.empty": "Tidak ada party aktif di channel ini saat ini. Mulai satu dengan `/party create`.",
