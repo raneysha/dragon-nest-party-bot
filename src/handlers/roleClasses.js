@@ -14,7 +14,7 @@ const MAX_ROLES = 9;
 const MAX_PARTY_SLOTS = 20;
 
 // Option names already used by /party create, so a role can't clash with them.
-const RESERVED_OPTION_NAMES = new Set(["activity", "time", "note", "nest_type"]);
+const RESERVED_OPTION_NAMES = new Set(["activity", "time", "note"]);
 
 function fail(message) {
   throw new Error(`Invalid src/config/classes.js — ${message}`);

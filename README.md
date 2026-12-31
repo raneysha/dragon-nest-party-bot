@@ -9,7 +9,7 @@ no typing required to sign up.
 
 ### Party organizing
 - `/party create` — post a party listing with activity name, time, note,
-  Nest type, and how many of each role you need. Any role left blank uses
+  and how many of each role you need. Any role left blank uses
   this server's default composition (see `/config` below).
 - Click-to-join buttons for every role: **Paladin, Healer, Swordmaster,
   Mercenary, Sorceress, Acrobat, Flexible (DPS)**. Clicking a different
@@ -22,7 +22,7 @@ no typing required to sign up.
 - **Leave** — drop your own slot.
 - **Kick** — party leader (or a server admin) can remove another member.
 - **Edit** — party leader (or a server admin) can change the party's title,
-  time, note and Nest type, and its **slots per role**, all from one form.
+  time, note, and its **slots per role**, all from one form.
   The slots box lists every role as `Role: number`; change a number to add
   slots, or set a role to `0` to remove it (a role that still has members
   can't go below its member count, and a party holds at most 20 slots in

@@ -33,7 +33,6 @@ function buildPartyEmbed(party, guildId) {
     })}`
   );
   details.push(t(guildId, "party.embed.members", { joined: totalJoined, total: totalCap }));
-  if (party.nestType) details.push(t(guildId, "party.embed.raidNest", { nestType: party.nestType }));
 
   embed.setDescription(details.join("\n"));
 

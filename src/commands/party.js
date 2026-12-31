@@ -17,10 +17,7 @@ module.exports = {
           .setDescription("Create a new party listing")
           .addStringOption((opt) => opt.setName("activity").setDescription("What you're running").setRequired(true))
           .addStringOption((opt) => opt.setName("time").setDescription("When it's happening, e.g. '8 PM server time'"))
-          .addStringOption((opt) => opt.setName("note").setDescription("Any extra info, e.g. min item level"))
-          .addStringOption((opt) =>
-            opt.setName("nest_type").setDescription("Nest type, e.g. 'Elite' or 'Hard Mode'")
-          ),
+          .addStringOption((opt) => opt.setName("note").setDescription("Any extra info, e.g. min item level")),
         (role) => `${role.description} (defaults to server config)`
       )
     )
@@ -39,7 +36,6 @@ module.exports = {
       const activity = interaction.options.getString("activity").trim();
       const time = interaction.options.getString("time");
       const note = interaction.options.getString("note");
-      const nestType = interaction.options.getString("nest_type");
 
       // If the admin typed ANY role option, treat this as a fully custom
       // composition for this one party — every role not explicitly typed
@@ -83,7 +79,6 @@ module.exports = {
         activity,
         time,
         note,
-        nestType,
         roleCaps,
       });
 

@@ -182,11 +182,10 @@ async function handleDisband(interaction, party) {
 
 // Edit field limits. Slightly generous, but safely inside what the party
 // embed can display (title 256, description 4096).
-const EDIT_LIMITS = { activity: 200, time: 100, note: 300, nestType: 100 };
+const EDIT_LIMITS = { activity: 200, time: 100, note: 300 };
 
-// Opens a modal pre-filled with the party's current details and slot counts
-// (a Discord modal holds at most 5 fields, and this uses all 5). See
-// partyModalActions.js's handleEditModalSubmit for where it's applied.
+// Opens a modal pre-filled with the party's current details and slot counts.
+// See partyModalActions.js's handleEditModalSubmit for where it's applied.
 async function handleEdit(interaction, party) {
   if (!isLeaderOrAdmin(interaction, party)) {
     return interaction.reply({
@@ -231,15 +230,6 @@ async function handleEdit(interaction, party) {
     .setMaxLength(EDIT_LIMITS.note)
     .setRequired(false);
 
-  const nestInput = new TextInputBuilder()
-    .setCustomId("nestType")
-    .setLabel(t(guildId, "party.edit.nestLabel"))
-    .setStyle(TextInputStyle.Short)
-    .setPlaceholder(t(guildId, "party.edit.nestPlaceholder"))
-    .setValue(prefill(party.nestType, EDIT_LIMITS.nestType))
-    .setMaxLength(EDIT_LIMITS.nestType)
-    .setRequired(false);
-
   const compositionInput = new TextInputBuilder()
     .setCustomId("composition")
     .setLabel(t(guildId, "party.edit.compLabel"))
@@ -252,7 +242,6 @@ async function handleEdit(interaction, party) {
     new ActionRowBuilder().addComponents(activityInput),
     new ActionRowBuilder().addComponents(timeInput),
     new ActionRowBuilder().addComponents(noteInput),
-    new ActionRowBuilder().addComponents(nestInput),
     new ActionRowBuilder().addComponents(compositionInput)
   );
 

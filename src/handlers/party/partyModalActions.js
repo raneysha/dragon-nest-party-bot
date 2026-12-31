@@ -77,20 +77,18 @@ async function handleEditModalSubmit(interaction, parts) {
   const guildId = interaction.guildId;
   const field = (name) => interaction.fields.getTextInputValue(name).trim();
 
-  // --- details: title, time, note, nest type ---
+  // --- details: title, time, note ---
   // A blank title would leave the party nameless, so it's treated as "keep
-  // the current one". Blank time/note/nest type clear that line.
+  // the current one". Blank time/note clear that line.
   const next = {
     activity: field("activity") || party.activity,
     time: field("time") || null,
     note: field("note") || null,
-    nestType: field("nestType") || null,
   };
   const changed = [];
   if (next.activity !== party.activity) changed.push("activity");
   if (next.time !== party.time) changed.push("time");
   if (next.note !== party.note) changed.push("note");
-  if (next.nestType !== party.nestType) changed.push("nestType");
   updateParty(messageId, next);
 
   // --- slots ---

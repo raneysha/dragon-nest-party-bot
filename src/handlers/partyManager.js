@@ -11,7 +11,7 @@ const { ROLES, ROLE_LABELS, FACTORY_DEFAULT_ROLE_CAPS } = require("./roleClasses
 
 // roleCaps: { tank: 1, healer: 1, ... } — any role with cap 0 is simply
 // omitted from party.roles, so it never shows up as a joinable slot.
-function createParty({ messageId, channelId, leaderId, activity, time, note, nestType, roleCaps }) {
+function createParty({ messageId, channelId, leaderId, activity, time, note, roleCaps }) {
   const roles = {};
   for (const [roleKey, cap] of Object.entries(roleCaps)) {
     if (cap > 0) {
@@ -26,7 +26,6 @@ function createParty({ messageId, channelId, leaderId, activity, time, note, nes
     activity,
     time: time || null,
     note: note || null,
-    nestType: nestType || null,
     roles,
     createdAt: Date.now(),
   };
@@ -58,20 +57,19 @@ function rekeyParty(oldMessageId, newMessageId) {
   return party;
 }
 
-// Updates a party's editable details (title, time, note, nest type). Pass
+// Updates a party's editable details (title, time, note). Pass
 // only the fields you want changed — omitted (undefined) fields are left
-// as-is. An empty string for time/note/nestType clears it back to "not set"
+// as-is. An empty string for time/note clears it back to "not set"
 // (the line disappears from the embed), matching how /party create treats a
 // blank option. `activity` should never be blank — a party always needs a
 // name — so validate that before calling.
 // Returns the updated party, or null if it no longer exists.
-function updateParty(messageId, { activity, time, note, nestType } = {}) {
+function updateParty(messageId, { activity, time, note } = {}) {
   const party = parties.get(messageId);
   if (!party) return null;
   if (activity !== undefined) party.activity = activity;
   if (time !== undefined) party.time = time || null;
   if (note !== undefined) party.note = note || null;
-  if (nestType !== undefined) party.nestType = nestType || null;
   return party;
 }
 
