@@ -11,6 +11,28 @@ function getSlotCode(roleKey, index, cap) {
   return cap > 1 ? `${prefix}${index + 1}` : prefix;
 }
 
+// Splits lines into chunks that each fit inside Discord's 1024-character
+// embed field value limit (needed for larger rosters like 24-player raids).
+function chunkLines(lines, maxLength = 1024) {
+  const chunks = [];
+  let current = [];
+  let length = 0;
+
+  for (const line of lines) {
+    const added = current.length === 0 ? line.length : line.length + 1;
+    if (current.length > 0 && length + added > maxLength) {
+      chunks.push(current.join("\n"));
+      current = [line];
+      length = line.length;
+    } else {
+      current.push(line);
+      length += added;
+    }
+  }
+  if (current.length > 0) chunks.push(current.join("\n"));
+  return chunks;
+}
+
 function buildPartyEmbed(party, guildId) {
   const embed = new EmbedBuilder()
     .setTitle(`🗡️ ${party.activity}`)
@@ -47,13 +69,15 @@ function buildPartyEmbed(party, guildId) {
       rosterEntries.push({ code, value });
     }
   }
-  const maxCodeLength = Math.max(...rosterEntries.map((e) => e.code.length));
+  const maxCodeLength = Math.max(0, ...rosterEntries.map((e) => e.code.length));
   const rosterLines = rosterEntries.map((e) => `\`${e.code.padEnd(maxCodeLength)}\` : ${e.value}`);
-  embed.addFields({
-    name: "\u200b",
-    value: rosterLines.join("\n"),
-    inline: false,
-  });
+  for (const chunk of chunkLines(rosterLines)) {
+    embed.addFields({
+      name: "\u200b",
+      value: chunk,
+      inline: false,
+    });
+  }
 
   return embed;
 }
@@ -141,4 +165,4 @@ function buildPartyButtons(party, guildId) {
   return rows;
 }
 
-module.exports = { buildPartyEmbed, buildPartyButtons, getSlotCode };
+module.exports = { buildPartyEmbed, buildPartyButtons, getSlotCode, chunkLines };

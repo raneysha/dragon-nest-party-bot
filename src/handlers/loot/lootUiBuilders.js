@@ -1,9 +1,10 @@
 const { EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle } = require("discord.js");
 const { t } = require("../../i18n");
+const { chunkLines } = require("../uiBuilders");
 
 // Parses a free-typed price like "500k", "1.2m", "750rb" into a plain
-// gold number. Accepts k/rb/ribu for thousands and m/jt/juta for
-// millions (matching the placeholder shown on the harga input); a bare
+// gil number. Accepts k/rb/ribu for thousands and m/jt/juta for
+// millions (matching the placeholder shown on the price input); a bare
 // number with no suffix is taken as-is. Returns null if it can't be
 // parsed, so unparseable entries can be excluded from the total instead
 // of silently corrupting it.
@@ -76,14 +77,21 @@ function buildLootRecapEmbed(record, guildId) {
       return `${e.code.padEnd(maxCodeLength)} : ${value}${e.paid ? " ✅" : ""}${stampText}`;
     });
     const totalStamp = record.roster.reduce((sum, e) => sum + (e.stamp || 0), 0);
-    const totalGoldStamp = totalStamp * 4;
+    const totalGoldStamp = totalStamp;
     const totalGaji = (totalGold - totalGoldStamp) / record.roster.length;
     rosterLines.push(
       "",
       t(guildId, "loot.embed.totalGoldStamp", { total: formatGold(totalGoldStamp) }),
       t(guildId, "loot.embed.totalGaji", { total: formatGold(totalGaji) })
     );
-    embed.addFields({ name: t(guildId, "loot.embed.stampFieldName"), value: rosterLines.join("\n"), inline: false });
+    const chunks = chunkLines(rosterLines);
+    chunks.forEach((chunk, idx) => {
+      embed.addFields({
+        name: idx === 0 ? t(guildId, "loot.embed.stampFieldName") : "\u200b",
+        value: chunk,
+        inline: false,
+      });
+    });
   }
 
   return embed;

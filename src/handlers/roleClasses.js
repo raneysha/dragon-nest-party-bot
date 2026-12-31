@@ -7,11 +7,12 @@ const { CLASSES, ROLES: RAW_ROLES } = require("../config/classes");
 // 3 rows of 3 role buttons + 2 rows of action buttons = Discord's 5-row cap.
 const MAX_ROLES = 9;
 
-// The roster is rendered in a single Discord embed field (1024 characters).
-// A completely full party with long class names stops fitting at around 22
-// slots, so parties are capped well below that. Used by /party create,
-// /config set-default-party and the Edit button.
-const MAX_PARTY_SLOTS = 20;
+// Roster lines are split across multiple Discord embed fields when they
+// exceed 1024 characters, allowing up to 24 slots (FFXIV Alliance Raids).
+// Select menus still hold up to 25 options, so Kick/Finish/Loot flows stay
+// within Discord's limits. Used by /party create, /config set-default-party,
+// and the Edit button.
+const MAX_PARTY_SLOTS = 24;
 
 // Option names already used by /party create, so a role can't clash with them.
 const RESERVED_OPTION_NAMES = new Set(["activity", "time", "note"]);

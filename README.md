@@ -1,8 +1,9 @@
-# Dragon Nest Party Bot
+# Final Fantasy XIV Party Bot
 
-A Discord bot for organizing Dragon Nest parties and raids. Post a listing
-with role slots, let people join with one click, track loot after the run,
-and configure defaults per server — all through slash commands and buttons,
+A Discord bot for organizing **Final Fantasy XIV** Light Parties (4), Full
+Parties (8), and Alliance Raids (24). Post a listing with role slots, let
+people join with one click, track loot/gil splits after merc runs, and
+configure defaults per server — all through slash commands and buttons,
 no typing required to sign up.
 
 ## Features
@@ -11,13 +12,13 @@ no typing required to sign up.
 - `/party create` — post a party listing with activity name, time, note,
   and how many of each role you need. Any role left blank uses
   this server's default composition (see `/config` below).
-- Click-to-join buttons for every role: **Paladin, Healer, Swordmaster,
-  Mercenary, Sorceress, Acrobat, Flexible (DPS)**. Clicking a different
-  role moves you there.
-- Several roles open a class picker (a dropdown) after you click the role
-  button, so you can specify exactly which class you're bringing (e.g.
-  Paladin → Guardian/Destroyer/Crusader). The roster shows your class next
-  to your name.
+- Click-to-join buttons for FFXIV roles: **Tank, Healer, Melee DPS,
+  Phys Ranged, Caster, Flexible, Blue Mage**. Clicking a different role moves
+  you there.
+- Each role opens a job picker (a dropdown) after you click the role button,
+  so you can specify exactly which job you're bringing (e.g. Tank →
+  Paladin/Warrior/Dark Knight/Gunbreaker). The roster shows your job next to
+  your name.
 - **Ping** — tag every current party member with a custom message you type.
 - **Leave** — drop your own slot.
 - **Kick** — party leader (or a server admin) can remove another member.
@@ -25,9 +26,10 @@ no typing required to sign up.
   time, note, and its **slots per role**, all from one form.
   The slots box lists every role as `Role: number`; change a number to add
   slots, or set a role to `0` to remove it (a role that still has members
-  can't go below its member count, and a party holds at most 20 slots in
-  total). If the slots text has a problem, the other changes are still
-  saved and the reply tells you what to fix.
+  can't go below its member count, and a party holds at most 24 slots in
+  total — supporting Light Parties, Full Parties, and 24-player Alliance Raids).
+  If the slots text has a problem, the other changes are still saved and the
+  reply tells you what to fix.
 - **Finish** — wraps up a completed run (see below).
 - **Disband** — cancel the listing outright (leader or admin).
 - Roles auto-disable once full; the embed turns green when the party is
@@ -47,11 +49,11 @@ Clicking **Finish** (leader or admin only) walks through:
    keep it open for another run
 
 Inside the loot thread, the recap embed has its own buttons:
-- **SOLD** — mark an item sold and log the price
-- **STAMP** — record a member's STAMP count
-- **GAJI** — calculate each member's payout share (splits evenly across
-  the actual number of party members, not a fixed number)
-- **Ubah Pembawa Loot** — change who's holding the loot after the fact
+- **SOLD** — mark an item sold and log the gil price
+- **FEE** *(BIAYA)* — record a member's gil fee/deduction
+- **PAYOUT** *(GAJI)* — calculate each member's gil payout share (splits
+  `(total gil - total fee)` evenly across the actual number of party members)
+- **Change Loot Holder** *(Ubah Pembawa Loot)* — change who's holding the loot after the fact
 - **Delete** *(server admins only)* — deletes the thread and its saved
   record, after a confirmation prompt
 
@@ -71,8 +73,8 @@ Inside the loot thread, the recap embed has its own buttons:
   wherever the party happened to be posted
 - `set-default-party` / `clear-default-party` — set this server's own
   default party composition. Leave any role blank when setting it and that
-  role falls back to the bot's built-in default (1 of each core role,
-  2 Flexible — 8 total)
+  role falls back to the bot's built-in default (2 Tank, 2 Healer, 2 Melee,
+  1 Phys Ranged, 1 Caster — 8 total Full Party)
 - `view` — see the server's current settings
 
 ## Editing classes and roles
@@ -146,10 +148,22 @@ If it worked, you'll see `✅ Logged in as YourBot#1234` in the console.
 
 ## Usage
 
+**8-player Full Party (uses default 2T/2H/2M/1R/1C):**
 ```
-/party create activity: Molten Core Raid paladins: 2 healers: 2 flexible: 5 time: Tonight 8pm EST note: Min item level 400
+/party create activity: AAC Cruiserweight M1S (Savage) time: Tonight 8pm ST note: From start prog
 ```
-Any role left out uses this server's default (or the bot's built-in default if none is set). This posts an embed with join buttons — anyone can click a role to sign up, or pick a specific class if that role has one.
+
+**4-player Light Party:**
+```
+/party create activity: Extreme Farm tanks: 1 healers: 1 flexible: 2
+```
+
+**24-player Alliance Raid:**
+```
+/party create activity: Jeuno: The First Walk tanks: 3 healers: 6 melee: 6 ranged: 3 casters: 6
+```
+
+Any role left out uses this server's default when no role counts are specified. This posts an embed with join buttons — anyone can click a role to sign up and pick their specific job.
 
 When the run wraps up, the leader (or an admin) clicks **Finish** to log loot and spin up a recap thread automatically.
 

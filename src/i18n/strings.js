@@ -171,17 +171,17 @@ const en = {
   "loot.embed.itemsNone": "_none_",
   "loot.embed.itemSold": "✅ ~~{name}~~{price}",
   "loot.embed.itemUnsold": "{index}. {name}",
-  "loot.embed.totalGold": "\n**Total gold:** {total}{approx}",
+  "loot.embed.totalGold": "\n**Total gil:** {total}{approx}",
   "loot.embed.totalGoldApprox": " (approx — some prices couldn't be read)",
   "loot.embed.description": "**Date cleared:** {dateCleared}\n**Loot holder:** <@{lootHolder}>\n**Loot:**\n{items}{total}",
-  "loot.embed.stampFieldName": "🎟️ STAMP",
-  "loot.embed.totalGoldStamp": "**Total Gold Stamp:** {total}",
+  "loot.embed.stampFieldName": "💸 FEE",
+  "loot.embed.totalGoldStamp": "**Total Gil Fee:** {total}",
   "loot.embed.totalGaji": "**Total Payout:** {total}",
 
   // ---- loot buttons ----
   "loot.buttons.sold": "SOLD",
   "loot.buttons.gaji": "PAYOUT",
-  "loot.buttons.stamp": "STAMP",
+  "loot.buttons.stamp": "FEE",
   "loot.buttons.changeHolder": "Change Loot Holder",
   "loot.buttons.delete": "Delete",
 
@@ -205,17 +205,17 @@ const en = {
   "loot.gaji.placeholder": "Pick who got paid",
   "loot.gaji.confirm": "✅ Payout given to <@{userId}>",
 
-  // ---- stamp ----
+  // ---- stamp / fee ----
   "loot.stamp.recordGone": "Loot data for this party is no longer available.",
-  "loot.stamp.notHolder": "Only **<@{lootHolder}>** (the loot holder) can set STAMP.",
+  "loot.stamp.notHolder": "Only **<@{lootHolder}>** (the loot holder) can set fees.",
   "loot.stamp.noRoster": "There's no one in this party's roster.",
-  "loot.stamp.prompt": "Set STAMP for who?",
+  "loot.stamp.prompt": "Set Gil fee for who?",
   "loot.stamp.placeholder": "Pick a member",
-  "loot.stamp.modalTitle": "Set STAMP",
-  "loot.stamp.amountLabel": "STAMP amount for {username}",
-  "loot.stamp.amountPlaceholder": "e.g. 5",
-  "loot.stamp.notANumber": "\"{raw}\" isn't a valid number. Try again with just a number, e.g. 5.",
-  "loot.stamp.confirm": "🎟️ STAMP for <@{userId}> set to **{value}**.",
+  "loot.stamp.modalTitle": "Set Gil fee",
+  "loot.stamp.amountLabel": "Gil fee amount for {username}",
+  "loot.stamp.amountPlaceholder": "e.g. 100000",
+  "loot.stamp.notANumber": "\"{raw}\" isn't a valid number. Try again with just a number, e.g. 100000.",
+  "loot.stamp.confirm": "💸 Gil fee for <@{userId}> set to **{value}**.",
 
   // ---- delete loot ----
   "loot.delete.recordGone": "Loot data for this party is no longer available.",
@@ -402,17 +402,17 @@ const id = {
   "loot.embed.itemsNone": "_kosong_",
   "loot.embed.itemSold": "✅ ~~{name}~~{price}",
   "loot.embed.itemUnsold": "{index}. {name}",
-  "loot.embed.totalGold": "\n**Total gold:** {total}{approx}",
+  "loot.embed.totalGold": "\n**Total gil:** {total}{approx}",
   "loot.embed.totalGoldApprox": " (perkiraan — ada harga yang tidak terbaca)",
   "loot.embed.description": "**Tanggal clear:** {dateCleared}\n**Bawa loot:** <@{lootHolder}>\n**Loot:**\n{items}{total}",
-  "loot.embed.stampFieldName": "🎟️ STAMP",
-  "loot.embed.totalGoldStamp": "**Total Gold Stamp:** {total}",
+  "loot.embed.stampFieldName": "💸 BIAYA",
+  "loot.embed.totalGoldStamp": "**Total Biaya Gil:** {total}",
   "loot.embed.totalGaji": "**Total Gaji:** {total}",
 
   // ---- loot buttons ----
   "loot.buttons.sold": "SOLD",
   "loot.buttons.gaji": "GAJI",
-  "loot.buttons.stamp": "STAMP",
+  "loot.buttons.stamp": "BIAYA",
   "loot.buttons.changeHolder": "Ubah Pembawa Loot",
   "loot.buttons.delete": "Delete",
 
@@ -436,17 +436,17 @@ const id = {
   "loot.gaji.placeholder": "Pilih member yang sudah digaji",
   "loot.gaji.confirm": "✅ Gaji diberikan ke <@{userId}>",
 
-  // ---- stamp ----
+  // ---- stamp / fee ----
   "loot.stamp.recordGone": "Data loot untuk party ini sudah tidak tersedia.",
-  "loot.stamp.notHolder": "Hanya **<@{lootHolder}>** (pembawa loot) yang bisa mengisi STAMP.",
+  "loot.stamp.notHolder": "Hanya **<@{lootHolder}>** (pembawa loot) yang bisa mengisi biaya.",
   "loot.stamp.noRoster": "Tidak ada member di roster party ini.",
-  "loot.stamp.prompt": "Isi STAMP untuk member mana?",
+  "loot.stamp.prompt": "Isi biaya Gil untuk member mana?",
   "loot.stamp.placeholder": "Pilih member",
-  "loot.stamp.modalTitle": "Isi STAMP",
-  "loot.stamp.amountLabel": "Jumlah STAMP untuk {username}",
-  "loot.stamp.amountPlaceholder": "misal 5",
-  "loot.stamp.notANumber": "\"{raw}\" bukan angka yang valid. Coba lagi dengan angka saja, misal 5.",
-  "loot.stamp.confirm": "🎟️ STAMP untuk <@{userId}> diset ke **{value}**.",
+  "loot.stamp.modalTitle": "Isi biaya Gil",
+  "loot.stamp.amountLabel": "Jumlah biaya Gil untuk {username}",
+  "loot.stamp.amountPlaceholder": "misal 100000",
+  "loot.stamp.notANumber": "\"{raw}\" bukan angka yang valid. Coba lagi dengan angka saja, misal 100000.",
+  "loot.stamp.confirm": "💸 Biaya Gil untuk <@{userId}> diset ke **{value}**.",
 
   // ---- delete loot ----
   "loot.delete.recordGone": "Data loot untuk party ini sudah tidak tersedia.",

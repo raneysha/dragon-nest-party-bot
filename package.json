@@ -1,7 +1,7 @@
 {
   "name": "party-bot",
   "version": "1.0.0",
-  "description": "A Discord bot for organizing MMORPG parties/raids with role-based signups.",
+  "description": "A Discord bot for organizing Final Fantasy XIV parties and raids with role-based signups.",
   "main": "src/index.js",
   "type": "commonjs",
   "scripts": {
