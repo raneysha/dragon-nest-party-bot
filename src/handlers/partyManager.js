@@ -7,7 +7,7 @@ const parties = new Map();
 
 // Role labels and default slot counts come from src/config/classes.js (the
 // one file to edit); they're re-exported from here so existing imports work.
-const { ROLE_LABELS, FACTORY_DEFAULT_ROLE_CAPS } = require("./roleClasses");
+const { ROLES, ROLE_LABELS, FACTORY_DEFAULT_ROLE_CAPS } = require("./roleClasses");
 
 // roleCaps: { tank: 1, healer: 1, ... } — any role with cap 0 is simply
 // omitted from party.roles, so it never shows up as a joinable slot.
@@ -58,18 +58,41 @@ function rekeyParty(oldMessageId, newMessageId) {
   return party;
 }
 
-// Updates a party's editable metadata (currently activity/title and time).
-// Pass only the fields you want changed — omitted (undefined) fields are
-// left as-is. An empty string for `time` clears it back to "not set"
-// (shown as no time line in the embed), matching how /party create treats
-// a blank time option. `activity` is never cleared this way since a party
-// always needs a name; validate that before calling if needed.
+// Updates a party's editable details (title, time, note, nest type). Pass
+// only the fields you want changed — omitted (undefined) fields are left
+// as-is. An empty string for time/note/nestType clears it back to "not set"
+// (the line disappears from the embed), matching how /party create treats a
+// blank option. `activity` should never be blank — a party always needs a
+// name — so validate that before calling.
 // Returns the updated party, or null if it no longer exists.
-function updateParty(messageId, { activity, time } = {}) {
+function updateParty(messageId, { activity, time, note, nestType } = {}) {
   const party = parties.get(messageId);
   if (!party) return null;
   if (activity !== undefined) party.activity = activity;
   if (time !== undefined) party.time = time || null;
+  if (note !== undefined) party.note = note || null;
+  if (nestType !== undefined) party.nestType = nestType || null;
+  return party;
+}
+
+// Replaces a party's slot counts. `caps` maps every role key to its new cap
+// (0 = the role isn't part of this party). Roles keep their current members,
+// and are rebuilt in the order configured in src/config/classes.js so the
+// buttons and roster stay in the usual order even when a role is added later.
+// Refuses (returns null, changes nothing) if a role would end up with fewer
+// slots than it has members — callers are expected to validate first.
+function setRoleCaps(messageId, caps) {
+  const party = parties.get(messageId);
+  if (!party) return null;
+
+  const roles = {};
+  for (const role of ROLES) {
+    const cap = caps[role.key] ?? 0;
+    const members = party.roles[role.key]?.members ?? [];
+    if (members.length > cap) return null;
+    if (cap > 0) roles[role.key] = { cap, members };
+  }
+  party.roles = roles;
   return party;
 }
 
@@ -128,6 +151,7 @@ module.exports = {
   deleteParty,
   rekeyParty,
   updateParty,
+  setRoleCaps,
   joinRole,
   removeMember,
   isFull,

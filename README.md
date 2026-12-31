@@ -21,6 +21,13 @@ no typing required to sign up.
 - **Ping** — tag every current party member with a custom message you type.
 - **Leave** — drop your own slot.
 - **Kick** — party leader (or a server admin) can remove another member.
+- **Edit** — party leader (or a server admin) can change the party's title,
+  time, note and Nest type, and its **slots per role**, all from one form.
+  The slots box lists every role as `Role: number`; change a number to add
+  slots, or set a role to `0` to remove it (a role that still has members
+  can't go below its member count, and a party holds at most 20 slots in
+  total). If the slots text has a problem, the other changes are still
+  saved and the reply tells you what to fix.
 - **Finish** — wraps up a completed run (see below).
 - **Disband** — cancel the listing outright (leader or admin).
 - Roles auto-disable once full; the embed turns green when the party is

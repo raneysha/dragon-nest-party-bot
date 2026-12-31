@@ -1,6 +1,6 @@
 const { SlashCommandBuilder, MessageFlags } = require("discord.js");
 const { createParty, getAllParties, rekeyParty } = require("../handlers/partyManager");
-const { ROLES, normalizeRoleCaps } = require("../handlers/roleClasses");
+const { ROLES, MAX_PARTY_SLOTS, normalizeRoleCaps } = require("../handlers/roleClasses");
 const { addRoleSlotOptions } = require("../handlers/shared/roleOptions");
 const { buildPartyEmbed, buildPartyButtons } = require("../handlers/uiBuilders");
 const { getDefaultPartyComp } = require("../handlers/guildConfigManager");
@@ -58,6 +58,14 @@ module.exports = {
       if (Object.values(roleCaps).every((c) => c === 0)) {
         return interaction.reply({
           content: t(interaction.guildId, "party.create.needsRole", { roles: ROLES.map((r) => r.option).join(", ") }),
+          flags: MessageFlags.Ephemeral,
+        });
+      }
+
+      const totalSlots = Object.values(roleCaps).reduce((sum, n) => sum + n, 0);
+      if (totalSlots > MAX_PARTY_SLOTS) {
+        return interaction.reply({
+          content: t(interaction.guildId, "party.slots.tooMany", { max: MAX_PARTY_SLOTS, total: totalSlots }),
           flags: MessageFlags.Ephemeral,
         });
       }

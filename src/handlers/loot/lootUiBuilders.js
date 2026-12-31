@@ -76,7 +76,7 @@ function buildLootRecapEmbed(record, guildId) {
       return `${e.code.padEnd(maxCodeLength)} : ${value}${e.paid ? " ✅" : ""}${stampText}`;
     });
     const totalStamp = record.roster.reduce((sum, e) => sum + (e.stamp || 0), 0);
-    const totalGoldStamp = totalStamp * 3;
+    const totalGoldStamp = totalStamp * 4;
     const totalGaji = (totalGold - totalGoldStamp) / record.roster.length;
     rosterLines.push(
       "",

@@ -9,7 +9,7 @@ const {
   setLocale,
   getLocale,
 } = require("../handlers/guildConfigManager");
-const { ROLES, FACTORY_DEFAULT_ROLE_CAPS, normalizeRoleCaps } = require("../handlers/roleClasses");
+const { ROLES, MAX_PARTY_SLOTS, FACTORY_DEFAULT_ROLE_CAPS, normalizeRoleCaps } = require("../handlers/roleClasses");
 const { addRoleSlotOptions } = require("../handlers/shared/roleOptions");
 const { t } = require("../i18n");
 
@@ -108,6 +108,14 @@ module.exports = {
       if (Object.values(roleCaps).every((c) => c === 0)) {
         return interaction.reply({
           content: t(interaction.guildId, "config.setDefaultParty.needsRole"),
+          flags: MessageFlags.Ephemeral,
+        });
+      }
+
+      const totalSlots = Object.values(roleCaps).reduce((sum, n) => sum + n, 0);
+      if (totalSlots > MAX_PARTY_SLOTS) {
+        return interaction.reply({
+          content: t(interaction.guildId, "party.slots.tooMany", { max: MAX_PARTY_SLOTS, total: totalSlots }),
           flags: MessageFlags.Ephemeral,
         });
       }

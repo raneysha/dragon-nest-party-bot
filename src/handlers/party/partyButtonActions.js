@@ -8,6 +8,7 @@ const {
 } = require("discord.js");
 const { getParty, deleteParty, isMember, getAllMemberIds, ROLE_LABELS } = require("../partyManager");
 const { isLeaderOrAdmin } = require("../shared/permissions");
+const { formatComposition } = require("./partyComposition");
 const { t } = require("../../i18n");
 
 // Opens a modal for composing a party-wide ping message. Usable by any
@@ -179,10 +180,13 @@ async function handleDisband(interaction, party) {
   });
 }
 
-// Opens a modal pre-filled with the party's current title (activity) and
-// time, letting the leader/admin update either. See
-// partyModalActions.js's handleEditModalSubmit for where the submission
-// is applied.
+// Edit field limits. Slightly generous, but safely inside what the party
+// embed can display (title 256, description 4096).
+const EDIT_LIMITS = { activity: 200, time: 100, note: 300, nestType: 100 };
+
+// Opens a modal pre-filled with the party's current details and slot counts
+// (a Discord modal holds at most 5 fields, and this uses all 5). See
+// partyModalActions.js's handleEditModalSubmit for where it's applied.
 async function handleEdit(interaction, party) {
   if (!isLeaderOrAdmin(interaction, party)) {
     return interaction.reply({
@@ -191,30 +195,65 @@ async function handleEdit(interaction, party) {
     });
   }
 
+  const guildId = interaction.guildId;
+  // Parties made by slash command can in theory hold longer text than the
+  // modal accepts, and Discord rejects a pre-filled value over its max_length,
+  // so cut the pre-fill to fit.
+  const prefill = (value, limit) => (value || "").slice(0, limit);
+
   const modal = new ModalBuilder()
     .setCustomId(`party:editmodal:${party.messageId}`)
-    .setTitle(t(interaction.guildId, "party.edit.modalTitle"));
+    .setTitle(t(guildId, "party.edit.modalTitle"));
 
   const activityInput = new TextInputBuilder()
     .setCustomId("activity")
-    .setLabel(t(interaction.guildId, "party.edit.activityLabel"))
+    .setLabel(t(guildId, "party.edit.activityLabel"))
     .setStyle(TextInputStyle.Short)
-    .setValue(party.activity)
-    .setMaxLength(100)
+    .setValue(prefill(party.activity, EDIT_LIMITS.activity))
+    .setMaxLength(EDIT_LIMITS.activity)
     .setRequired(true);
 
   const timeInput = new TextInputBuilder()
     .setCustomId("time")
-    .setLabel(t(interaction.guildId, "party.edit.timeLabel"))
+    .setLabel(t(guildId, "party.edit.timeLabel"))
     .setStyle(TextInputStyle.Short)
-    .setPlaceholder(t(interaction.guildId, "party.edit.timePlaceholder"))
-    .setValue(party.time || "")
-    .setMaxLength(100)
+    .setPlaceholder(t(guildId, "party.edit.timePlaceholder"))
+    .setValue(prefill(party.time, EDIT_LIMITS.time))
+    .setMaxLength(EDIT_LIMITS.time)
+    .setRequired(false);
+
+  const noteInput = new TextInputBuilder()
+    .setCustomId("note")
+    .setLabel(t(guildId, "party.edit.noteLabel"))
+    .setStyle(TextInputStyle.Paragraph)
+    .setPlaceholder(t(guildId, "party.edit.notePlaceholder"))
+    .setValue(prefill(party.note, EDIT_LIMITS.note))
+    .setMaxLength(EDIT_LIMITS.note)
+    .setRequired(false);
+
+  const nestInput = new TextInputBuilder()
+    .setCustomId("nestType")
+    .setLabel(t(guildId, "party.edit.nestLabel"))
+    .setStyle(TextInputStyle.Short)
+    .setPlaceholder(t(guildId, "party.edit.nestPlaceholder"))
+    .setValue(prefill(party.nestType, EDIT_LIMITS.nestType))
+    .setMaxLength(EDIT_LIMITS.nestType)
+    .setRequired(false);
+
+  const compositionInput = new TextInputBuilder()
+    .setCustomId("composition")
+    .setLabel(t(guildId, "party.edit.compLabel"))
+    .setStyle(TextInputStyle.Paragraph)
+    .setValue(formatComposition(party))
+    .setMaxLength(1000)
     .setRequired(false);
 
   modal.addComponents(
     new ActionRowBuilder().addComponents(activityInput),
-    new ActionRowBuilder().addComponents(timeInput)
+    new ActionRowBuilder().addComponents(timeInput),
+    new ActionRowBuilder().addComponents(noteInput),
+    new ActionRowBuilder().addComponents(nestInput),
+    new ActionRowBuilder().addComponents(compositionInput)
   );
 
   return interaction.showModal(modal);

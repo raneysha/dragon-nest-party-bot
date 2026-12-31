@@ -7,6 +7,12 @@ const { CLASSES, ROLES: RAW_ROLES } = require("../config/classes");
 // 3 rows of 3 role buttons + 2 rows of action buttons = Discord's 5-row cap.
 const MAX_ROLES = 9;
 
+// The roster is rendered in a single Discord embed field (1024 characters).
+// A completely full party with long class names stops fitting at around 22
+// slots, so parties are capped well below that. Used by /party create,
+// /config set-default-party and the Edit button.
+const MAX_PARTY_SLOTS = 20;
+
 // Option names already used by /party create, so a role can't clash with them.
 const RESERVED_OPTION_NAMES = new Set(["activity", "time", "note", "nest_type"]);
 
@@ -118,6 +124,11 @@ function validateAndNormalize() {
     );
   });
 
+  const totalDefaultSlots = roles.reduce((sum, r) => sum + r.defaultSlots, 0);
+  if (totalDefaultSlots > MAX_PARTY_SLOTS) {
+    fail(`the defaultSlots add up to ${totalDefaultSlots}, but a party can have at most ${MAX_PARTY_SLOTS} slots.`);
+  }
+
   if (!roles.some((r) => r.defaultSlots > 0)) {
     fail("at least one role needs defaultSlots above 0, or new parties would have no slots.");
   }
@@ -169,6 +180,7 @@ function normalizeRoleCaps(saved) {
 }
 
 module.exports = {
+  MAX_PARTY_SLOTS,
   ROLES,
   ROLE_LABELS,
   FACTORY_DEFAULT_ROLE_CAPS,
